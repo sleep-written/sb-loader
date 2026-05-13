@@ -1,0 +1,13 @@
+{
+  "imports": {
+    "@inquirer/core": "npm:@inquirer/core@^11.1.10",
+    "@utils/": "./src/utils/",
+
+    "@inquirer/prompts": "npm:@inquirer/prompts@^8.4.3",
+    "@types/node": "npm:@types/node@^25.7.0"
+  },
+  "tasks": {
+    "start": "deno run --allow-env --allow-read --allow-write ./src/index.ts",
+    "build": "deno compile --allow-env --allow-read --allow-write --output ./sb-mod-loader.exe ./src/index.ts"
+  }
+}
