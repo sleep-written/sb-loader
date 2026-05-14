@@ -5,9 +5,20 @@ import { mkdir } from 'node:fs/promises';
 
 import { disableMods } from './disable-mods.ts';
 import { enableMods } from './enable-mods.ts';
+import { banner } from "./banner.ts";
 import process from 'node:process';
 
-const outputDir = resolveFromHere('Game/Content/Paks/mods');
+if (Deno.build.os === 'windows') {
+    await new Deno
+        .Command('chcp', {
+            args: ['65001'],
+            stdout: 'null',
+            stderr: 'null'
+        })
+        .output();
+}
+
+const outputDir = resolveFromHere('Game/Content/Paks/Mods');
 const inputDir = resolveFromHere('Mods');
 
 await mkdir(outputDir, { recursive: true });
@@ -50,6 +61,7 @@ process.on('SIGINT', kill);
 while (!signal.aborted) {
     try {
         console.clear();
+        console.log(banner);
 
         const callback = await select({
             message: 'Select an operation:',

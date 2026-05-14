@@ -7,7 +7,7 @@
     "@types/node": "npm:@types/node@^25.7.0"
   },
   "tasks": {
-    "start": "deno run --allow-env --allow-read --allow-write ./src/index.ts",
-    "build": "deno compile --allow-env --allow-read --allow-write --output ./sb-mod-loader.exe ./src/index.ts"
+    "start": "deno run --allow-env --allow-read --allow-write --allow-run=chcp ./src/index.ts",
+    "build": "deno compile --allow-env --allow-read --allow-write --allow-run=chcp --output ./sb-mod-loader.exe ./src/index.ts"
   }
 }

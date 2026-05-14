@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"d:\\\\Projects\\\\sb-mod-loader\\\\src\\\\banner.ts\" -TotalCount 30)",
+      "PowerShell(\\(Get-Content \"d:\\\\Projects\\\\sb-mod-loader\\\\src\\\\banner.ts\"\\).Count)",
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"d:\\\\Projects\\\\sb-mod-loader\\\\src\\\\banner.ts\"\\); Write-Output \"First bytes: $\\($bytes[0]\\) $\\($bytes[1]\\) $\\($bytes[2]\\)\"; $content = [System.Text.Encoding]::UTF8.GetString\\($bytes\\); $content.Substring\\(0, 200\\) | ForEach-Object { $_ -replace '[\\\\x00-\\\\x1F\\\\x7F]', '.' })",
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"d:\\\\Projects\\\\sb-mod-loader\\\\banner.txt\"\\); Write-Output \"First 4 bytes: $\\($bytes[0]\\) $\\($bytes[1]\\) $\\($bytes[2]\\) $\\($bytes[3]\\)\"; Write-Output \"Size: $\\($bytes.Length\\)\")",
+      "PowerShell(Set-Location \"d:\\\\Projects\\\\sb-mod-loader\"; .\\\\ascii-image-converter.exe --width 80 --braille --dither --color .\\\\Banner.png | Out-File -FilePath \"banner_new.txt\" -Encoding utf8NoBOM; $bytes = [System.IO.File]::ReadAllBytes\\(\"banner_new.txt\"\\); Write-Output \"Size: $\\($bytes.Length\\)\"; Write-Output \"First 4 bytes: $\\($bytes[0]\\) $\\($bytes[1]\\) $\\($bytes[2]\\) $\\($bytes[3]\\)\")"
+    ]
+  }
+}
