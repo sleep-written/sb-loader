@@ -1,6 +1,9 @@
+import { maximizeWindow } from "@utils/maximize-window.ts";
 import { ModManager } from "@utils/mod-manager.ts";
+import { styleText } from 'node:util';
 import { Menu } from '@utils/menu.ts';
 
+await maximizeWindow();
 const controller = new AbortController();
 while (!controller.signal.aborted) {
     const manager = new ModManager();
@@ -23,6 +26,10 @@ while (!controller.signal.aborted) {
             }
         });
     });
+
+    if (mods.length === 0) {
+        menu.addSeparator(styleText('gray', '...no mods availables'));
+    }
     
     menu.addSeparator();
     menu.addChoice('Exit', c => {
